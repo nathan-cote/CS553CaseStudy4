@@ -1,0 +1,30 @@
+# This YAML file for the GitHub actions autodeploy/build to Azure was copied from the link provided in the Case Study 4 description (https://github.com/marketplace/actions/azure-container-apps-build-and-deploy) and updated with Claude Opus 5.5 on Medium Thinking mode when asked to aid in the set up proccess of this GitHub Actions workflow.
+
+name: Build and deploy to Azure Container Apps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Log in to Azure
+        uses: azure/login@v3
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Build and deploy Container App
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          appSourcePath: ${{ github.workspace }}
+          acrName: cs553cs4acr
+          containerAppName: cs553-cs4-app
+          resourceGroup: cs553-cs4-rg
+          targetPort: 7860
+          location: swedencentral
