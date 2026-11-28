@@ -24,6 +24,8 @@ jobs:
         with:
           appSourcePath: ${{ github.workspace }}
           acrName: cs553cs4acr
+          acrUsername: ${{ secrets.REGISTRY_USERNAME }}
+          acrPassword: ${{ secrets.REGISTRY_PASSWORD }}
           containerAppName: cs553-cs4-app
           resourceGroup: cs553-cs4-rg
           targetPort: 7860
